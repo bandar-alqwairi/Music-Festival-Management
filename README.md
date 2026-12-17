@@ -41,3 +41,8 @@ bandar@festival.com, mohamed@festival.com, khaled@festival.com, omar@festival.co
 - Build command: `pip install -r requirements.txt`
 - Start command: `gunicorn app:app`
 - Environment variables: `DATABASE_URL`, `SECRET_KEY`, `PYTHON_VERSION` = `3.12.3`
+
+
+## Entity Relationship Diagram (ERD)
+
+![ERD Diagram](ERD.png)
