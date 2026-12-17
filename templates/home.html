@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+{% block title %}Home{% endblock %}
+{% block content %}
+<section class="hero">
+  <div>
+    <h1>Welcome back, {{ user_name }}</h1>
+    <p>Music Festival and Concert Management System</p>
+  </div>
+  <span class="badge">{{ role.replace('_', ' ').title() }}</span>
+</section>
+{% if stats %}
+<div class="stats">
+  <div class="stat"><em>🎪</em><span>{{ stats.festivals }}</span>Festivals</div>
+  <div class="stat"><em>🎤</em><span>{{ stats.artists }}</span>Artists</div>
+  <div class="stat"><em>🎶</em><span>{{ stats.performances }}</span>Performances</div>
+  <div class="stat"><em>🎟️</em><span>{{ stats.tickets_sold }}</span>Tickets sold</div>
+</div>
+{% endif %}
+{% for g in nav_groups %}
+<section class="group">
+  <h2>{{ g.title }}</h2>
+  <div class="menu">
+    {% for link in g.links %}
+    <a class="menu-item" href="{{ link.url }}">
+      <span class="icon">{{ link.icon }}</span>
+      <span class="text"><strong>{{ link.title }}</strong><small>{{ link.desc }}</small></span>
+    </a>
+    {% endfor %}
+  </div>
+</section>
+{% endfor %}
+{% endblock %}

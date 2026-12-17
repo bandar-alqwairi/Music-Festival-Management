@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+{% block title %}My Tickets{% endblock %}
+{% block content %}
+<div class="page-head">
+  <h1>My Tickets</h1>
+  <a class="btn" href="{{ url_for('buy') }}">Buy more</a>
+</div>
+{% if rows %}
+<div class="table-wrap">
+  <table>
+    <thead>
+      <tr>
+        <th>Sale Id</th><th>Festival</th><th>Ticket Type</th><th>Quantity</th>
+        <th>Price</th><th>Total</th><th>Sale Date</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for r in rows %}
+      <tr>
+        <td>{{ r.sale_id }}</td><td>{{ r.festival }}</td><td>{{ r.ticket_type }}</td>
+        <td>{{ r.quantity }}</td><td>{{ r.price }}</td><td>{{ r.total }}</td>
+        <td>{{ r.sale_date|fmt }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% else %}
+<p class="muted">You have not bought any tickets yet.</p>
+{% endif %}
+{% endblock %}

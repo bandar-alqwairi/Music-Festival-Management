@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+{% block title %}{{ mode }} - {{ entity.title }}{% endblock %}
+{% block content %}
+<div class="card">
+  <h1>{{ mode }} - {{ entity.title }}</h1>
+  <form method="post">
+    {% for f in entity.fields %}
+    <label>{{ f.label }}
+      {% if f.type == 'select' %}
+      <select name="{{ f.name }}" {% if f.get('required', True) %}required{% endif %}>
+        <option value="">-- choose --</option>
+        {% for o in options[f.name] %}
+        <option value="{{ o.id }}" {% if data.get(f.name)|string == o.id|string %}selected{% endif %}>{{ o.label }}</option>
+        {% endfor %}
+      </select>
+      {% elif f.type == 'password' %}
+      <input type="password" name="{{ f.name }}" minlength="6"
+             {% if mode == 'Add' %}required{% else %}placeholder="Leave empty to keep the current password"{% endif %}>
+      {% elif f.type == 'datetime' %}
+      <input type="datetime-local" name="{{ f.name }}" value="{{ data.get(f.name)|inputval('datetime') }}" required>
+      {% elif f.type == 'date' %}
+      <input type="date" name="{{ f.name }}" value="{{ data.get(f.name)|inputval('date') }}" required>
+      {% elif f.type == 'number' %}
+      <input type="number" name="{{ f.name }}" step="{{ f.get('step', '1') }}" min="0"
+             value="{{ data.get(f.name) if data.get(f.name) is not none else '' }}" required>
+      {% else %}
+      <input type="{{ f.type }}" name="{{ f.name }}" value="{{ data.get(f.name) or '' }}"
+             {% if f.get('required', True) %}required{% endif %}>
+      {% endif %}
+    </label>
+    {% endfor %}
+    <div class="form-actions">
+      <button class="btn" type="submit">Save</button>
+      <a class="btn secondary" href="{{ url_for('entity_list', entity_key=key) }}">Cancel</a>
+    </div>
+  </form>
+</div>
+{% endblock %}

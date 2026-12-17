@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+{% block title %}Buy Tickets{% endblock %}
+{% block content %}
+<div class="card">
+  <h1>Buy Tickets</h1>
+  <form method="post">
+    <label>Ticket
+      <select name="ticket_type_id" required>
+        <option value="">-- choose --</option>
+        {% for o in types %}<option value="{{ o.id }}">{{ o.label }}</option>{% endfor %}
+      </select>
+    </label>
+    <label>Quantity
+      <input type="number" name="quantity" min="1" value="1" required>
+    </label>
+    <button class="btn" type="submit">Buy</button>
+  </form>
+</div>
+{% endblock %}

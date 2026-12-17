@@ -1,0 +1,48 @@
+{% extends 'base.html' %}
+{% block title %}PL/SQL Tools{% endblock %}
+{% block content %}
+<h1>PL/SQL Tools</h1>
+{% if is_staff %}
+<div class="card">
+  <h2>Procedure: add_performance</h2>
+  <form method="post" action="{{ url_for('tool_add_performance') }}">
+    <label>Venue
+      <select name="venue_id" required>
+        <option value="">-- choose --</option>
+        {% for o in venues %}<option value="{{ o.id }}">{{ o.label }}</option>{% endfor %}
+      </select>
+    </label>
+    <label>Artist
+      <select name="artist_id" required>
+        <option value="">-- choose --</option>
+        {% for o in artists %}<option value="{{ o.id }}">{{ o.label }}</option>{% endfor %}
+      </select>
+    </label>
+    <label>Start time
+      <input type="datetime-local" name="start_time" required>
+    </label>
+    <label>End time
+      <input type="datetime-local" name="end_time" required>
+    </label>
+    <button class="btn" type="submit">Run procedure</button>
+  </form>
+</div>
+{% endif %}
+<div class="card">
+  <h2>Procedure: update_equipment_status</h2>
+  <form method="post" action="{{ url_for('tool_equipment_status') }}">
+    <label>Equipment
+      <select name="equipment_id" required>
+        <option value="">-- choose --</option>
+        {% for o in equipment %}<option value="{{ o.id }}">{{ o.label }}</option>{% endfor %}
+      </select>
+    </label>
+    <label>New status
+      <select name="status" required>
+        {% for s in statuses %}<option value="{{ s }}">{{ s }}</option>{% endfor %}
+      </select>
+    </label>
+    <button class="btn" type="submit">Run procedure</button>
+  </form>
+</div>
+{% endblock %}

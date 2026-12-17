@@ -1,0 +1,44 @@
+{% extends 'base.html' %}
+{% block title %}{{ entity.title }}{% endblock %}
+{% block content %}
+<div class="page-head">
+  <h1>{{ entity.title }}</h1>
+  {% if can_edit %}
+  <a class="btn" href="{{ url_for('entity_new', entity_key=key) }}">Add new</a>
+  {% endif %}
+</div>
+{% if rows %}
+<div class="table-wrap">
+  <table>
+    <thead>
+      <tr>
+        {% for c in rows[0].keys() %}
+        <th>{{ c.replace('_', ' ').title() }}</th>
+        {% endfor %}
+        {% if can_edit %}<th>Actions</th>{% endif %}
+      </tr>
+    </thead>
+    <tbody>
+      {% for row in rows %}
+      <tr>
+        {% for c in row.keys() %}
+        <td>{{ row[c]|fmt }}</td>
+        {% endfor %}
+        {% if can_edit %}
+        <td class="actions">
+          <a class="btn small" href="{{ url_for('entity_edit', entity_key=key, pk=row[entity.pk]) }}">Edit</a>
+          <form method="post" action="{{ url_for('entity_delete', entity_key=key, pk=row[entity.pk]) }}"
+                onsubmit="return confirm('Delete this record?')">
+            <button class="btn small danger" type="submit">Delete</button>
+          </form>
+        </td>
+        {% endif %}
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% else %}
+<p class="muted">No records found.</p>
+{% endif %}
+{% endblock %}
