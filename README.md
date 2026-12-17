@@ -27,7 +27,7 @@ All database work is done with plain SQL queries using psycopg2 (no ORM).
 
 Run `database/festival_db.sql` once in the Supabase SQL Editor.
 Sample users all use the password `Pass@123`:
-admin@festival.com, saleh@festival.com, husam@festival.com, anas@festival.com, sara@festival.com
+bandar@festival.com, mohamed@festival.com, khaled@festival.com, omar@festival.com, layla@festival.com
 
 ## Run locally
 
